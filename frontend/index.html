@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Chandu Capital Finance — Daily, Weekly, Monthly Finance, Bike EMI, Gold &amp; Silver Loans in Hyderabad</title>
+<meta name="description" content="Chandu Capital Finance: Daily Finance from ₹5,000, Weekly Finance ₹10,000–₹20,000, Monthly Finance up to ₹1,00,000, Bike EMI up to 60 months, Gold Loan and Silver Loan with live gold & silver rates. Serving Hayathnagar, Kuntloor, Nagole, LB Nagar, Uppal, Bandlaguda, Tattiannaram & across Hyderabad–Rangareddy.">
+<meta name="theme-color" content="#050b18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23050b18' stroke='%23d4af37' stroke-width='5'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%23f3d27a' font-family='Georgia,serif'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" data-nav="home" aria-label="Chandu Capital Finance home">
+    <span class="brand-coin">C</span>
+    <span class="brand-text"><strong>CHANDU</strong><small>CAPITAL FINANCE</small></span>
+  </a>
+  <nav class="topnav" aria-label="Main">
+    <a href="#" data-nav="home">Home</a>
+    <a href="#" data-nav="services">Services</a>
+    <a href="#" data-nav="enquiry">Enquiry</a>
+    <a href="#" data-nav="profile">Profile</a>
+  </nav>
+  <div class="auth-btns">
+    <button class="btn btn-ghost" id="btnLoginTop" type="button">🔒 Login</button>
+    <button class="btn btn-gold" id="btnRegisterTop" type="button">📝 Register</button>
+  </div>
+</header>
+
+<main id="app">
+  <!-- ============ HOME ============ -->
+  <section class="page active" id="page-home">
+    <div class="cat-row" role="navigation" aria-label="Finance categories">
+      <button class="cat" data-nav="services" data-service="Daily Finance"><span class="cat-icon">📅</span>Daily<br>Finance</button>
+      <button class="cat" data-nav="services" data-service="Weekly Finance"><span class="cat-icon">🗓️</span>Weekly<br>Finance</button>
+      <button class="cat" data-nav="services" data-service="Monthly Finance"><span class="cat-icon">💰</span>Monthly<br>Finance</button>
+      <button class="cat" data-nav="services" data-service="Bike EMI"><span class="cat-icon">🏍️</span>Bike<br>EMI</button>
+      <button class="cat" data-nav="gold"><span class="cat-icon gold">🪙</span>Gold<br>Loan</button>
+      <button class="cat" data-nav="silver"><span class="cat-icon silver">🥈</span>Silver<br>Loan</button>
+      <button class="cat" data-nav="enquiry"><span class="cat-icon">📄</span>Enquiry</button>
+    </div>
+
+    <div class="hero">
+      <div class="hero-copy">
+        <h1>Chandu Capital<br>Finance</h1>
+        <p class="tagline">Simple Finance. Clear Terms. Trusted Support.</p>
+        <p class="areas">📍 Serving Hayathnagar, Kuntloor, Nagole, LB Nagar, Uppal, Bandlaguda, Tattiannaram &amp; across Hyderabad–Rangareddy</p>
+        <span class="pill">● CLARITY FIRST</span>
+        <div class="hero-cta">
+          <button class="btn btn-gold btn-lg" data-nav="enquiry" type="button">Apply Now →</button>
+          <button class="btn btn-ghost btn-lg" data-nav="services" type="button">Explore Options →</button>
+        </div>
+      </div>
+      <div class="hero-coin" aria-hidden="true"><div class="coin"><span>C</span><small>CHANDU</small></div></div>
+      <p class="hero-side" aria-hidden="true">A MORE CONSIDERED<br>FINANCIAL<br>JOURNEY</p>
+    </div>
+
+    <div class="rates-head">
+      <h2>Live Gold &amp; Silver Rates — Hyderabad</h2>
+      <span class="live-dot" id="liveBadge">● LIVE</span>
+    </div>
+    <div class="rates-grid">
+      <div class="rate-card"><span class="rate-icon">🪙</span><div><small>24K Gold</small><strong><span data-rate="gold24">₹12,726</span> <em>/ gram</em></strong></div></div>
+      <div class="rate-card"><span class="rate-icon">📿</span><div><small>22K Gold</small><strong><span data-rate="gold22">₹11,665</span> <em>/ gram</em></strong></div></div>
+      <div class="rate-card"><span class="rate-icon">🥈</span><div><small>Silver</small><strong><span data-rate="silverG">₹165</span> <em>/ gram</em></strong><small class="rate-sub" data-rate="silverKg">₹1,65,000 / kg</small></div></div>
+    </div>
+    <p class="rates-note" id="ratesNote">Indicative rates, updated automatically. Final loan value is confirmed after verification.</p>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker-track">
+      <span>🗓️ Weekly Finance ₹10,000–₹20,000</span><span>◆</span>
+      <span>💰 Monthly Finance ₹20,000–₹1,00,000</span><span>◆</span>
+      <span>📅 Daily Finance from ₹5,000</span><span>◆</span>
+      <span>🏍️ Bike EMI up to 60 months</span><span>◆</span>
+      <span>🪙 Gold Loan &amp; 🥈 Silver Loan available</span><span>◆</span>
+      <span>🗓️ Weekly Finance ₹10,000–₹20,000</span><span>◆</span>
+      <span>💰 Monthly Finance ₹20,000–₹1,00,000</span><span>◆</span>
+      <span>📅 Daily Finance from ₹5,000</span><span>◆</span>
+      <span>🏍️ Bike EMI up to 60 months</span><span>◆</span>
+      <span>🪙 Gold Loan &amp; 🥈 Silver Loan available</span><span>◆</span>
+    </div></div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><strong>₹5,000</strong><span>📅 Daily finance amount</span></div>
+      <div class="stat-card"><strong>₹1,00,000</strong><span>💰 Monthly finance up to</span></div>
+      <div class="stat-card"><strong>60 months</strong><span>🏍️ Longest bike EMI duration</span></div>
+      <div class="stat-card"><strong>7</strong><span>📍 Named areas served, plus Hyderabad–Rangareddy</span></div>
+    </div>
+
+    <div class="section-head"><h2>Our Finance Options</h2><a href="#" data-nav="services">View All ›</a></div>
+    <div class="cards-grid" id="homeCards"></div>
+
+    <div class="about-card">
+      <h2>About Chandu Capital Finance</h2>
+      <p>Serving our customers for 4 years with simple finance, clear terms and trusted support across Hayathnagar and Hyderabad–Rangareddy.</p>
+    </div>
+    <div class="ach-grid">
+      <div class="ach-card"><span>🛡️</span><strong>4+</strong><small>Years of Service</small></div>
+      <div class="ach-card"><span>👥</span><strong>100+</strong><small>Happy Customers</small></div>
+      <div class="ach-card"><span>📍</span><strong>7</strong><small>Areas Served</small></div>
+      <div class="ach-card"><span>🏍️</span><strong>60</strong><small>Months Bike EMI</small></div>
+    </div>
+
+    <h2 class="section-title">Our Goals</h2>
+    <div class="goals-grid">
+      <div class="goal-card"><span>📋</span><strong>Clear Terms</strong><small>No hidden confusion</small></div>
+      <div class="goal-card"><span>🎧</span><strong>Fast Support</strong><small>Quick response to every enquiry</small></div>
+      <div class="goal-card"><span>👤</span><strong>Customer First</strong><small>Finance that fits your needs</small></div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="page" id="page-services">
+    <h1 class="page-title">Our Services</h1>
+    <p class="page-sub">Simple Finance. Clear Terms. Trusted Support.</p>
+    <div class="service-list" id="serviceList"></div>
+    <div class="trust-strip">🛡️ Trusted Finance Across Hayathnagar &amp; Hyderabad–Rangareddy</div>
+  </section>
+
+  <!-- ============ GOLD LOAN ============ -->
+  <section class="page" id="page-gold">
+    <div class="loan-hero gold-hero">
+      <h1>Gold Loan</h1>
+      <p>Loan against your gold jewellery with clear terms &amp; quick process</p>
+    </div>
+    <div class="loan-rate-card">
+      <div class="loan-rate-head"><span>🪙 Live Gold Rate — Hyderabad</span><span class="live-dot">● LIVE</span></div>
+      <div class="loan-rate-cols">
+        <div><small>24K Gold</small><strong><span data-rate="gold24">₹12,726</span> / gram</strong></div>
+        <div><small>22K Gold</small><strong><span data-rate="gold22">₹11,665</span> / gram</strong></div>
+      </div>
+    </div>
+    <div class="calc-card">
+      <h2>🧮 Check Your Loan Amount</h2>
+      <label>Gold Weight (grams)
+        <input type="number" id="goldWeight" min="0" step="0.1" inputmode="decimal" placeholder="Enter weight in grams">
+      </label>
+      <label>Purity</label>
+      <div class="seg" id="goldPurity">
+        <button type="button" data-karat="22" class="active">📿 22K</button>
+        <button type="button" data-karat="24">🪙 24K</button>
+      </div>
+      <div class="calc-result">
+        <span>🪙 Estimated Loan Amount</span>
+        <strong id="goldEstimate">₹0</strong>
+        <small id="goldEstimateNote">Enter weight to calculate</small>
+      </div>
+      <p class="fineprint">Estimate only, based on the live rate. Final amount is confirmed after gold verification. Approval is subject to eligibility and verification.</p>
+    </div>
+    <ul class="loan-points">
+      <li>⚡ Quick approval process</li>
+      <li>🛡️ Safe custody of your gold</li>
+      <li>🔄 Flexible repayment options</li>
+    </ul>
+    <button class="btn btn-gold btn-block" data-apply="Gold Loan" type="button">Apply for Gold Loan →</button>
+  </section>
+
+  <!-- ============ SILVER LOAN ============ -->
+  <section class="page" id="page-silver">
+    <div class="loan-hero silver-hero">
+      <h1>Silver Loan</h1>
+      <p>Loan against silver articles with simple process</p>
+    </div>
+    <div class="loan-rate-card">
+      <div class="loan-rate-head"><span>🥈 Live Silver Rate — Hyderabad</span><span class="live-dot">● LIVE</span></div>
+      <div class="loan-rate-cols">
+        <div><small>Silver</small><strong><span data-rate="silverG">₹165</span> / gram</strong></div>
+        <div><small>Silver</small><strong data-rate="silverKg">₹1,65,000 / kg</strong></div>
+      </div>
+    </div>
+    <div class="calc-card">
+      <h2>🧮 Check Your Loan Amount</h2>
+      <label>Silver Weight (grams)
+        <input type="number" id="silverWeight" min="0" step="1" inputmode="decimal" placeholder="Enter weight in grams">
+      </label>
+      <div class="calc-result">
+        <span>🥈 Estimated Loan Amount</span>
+        <strong id="silverEstimate">₹0</strong>
+        <small id="silverEstimateNote">Enter weight to calculate</small>
+      </div>
+      <p class="fineprint">Estimate only, based on the live rate. Final amount is confirmed after silver verification. Approval is subject to eligibility and verification.</p>
+    </div>
+    <ul class="loan-points">
+      <li>📄 Simple documentation</li>
+      <li>🛡️ Safe custody of your silver</li>
+      <li>🔄 Flexible repayment options</li>
+    </ul>
+    <button class="btn btn-gold btn-block" data-apply="Silver Loan" type="button">Apply for Silver Loan →</button>
+  </section>
+
+  <!-- ============ ENQUIRY ============ -->
+  <section class="page" id="page-enquiry">
+    <h1 class="page-title">Send Enquiry</h1>
+    <p class="page-sub">Fill the form below and our team will contact you shortly.</p>
+    <form id="enquiryForm" class="form-card" novalidate>
+      <label>👤 Full Name<input name="name" required autocomplete="name" placeholder="Full Name"></label>
+      <label>📞 Phone Number<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="Enter your phone number"></label>
+      <label>📋 Select Service
+        <select name="service" required>
+          <option value="">Choose a service</option>
+          <option>Daily Finance</option><option>Weekly Finance</option><option>Monthly Finance</option>
+          <option>Bike EMI</option><option>Gold Loan</option><option>Silver Loan</option><option>Other</option>
+        </select>
+      </label>
+      <label>₹ Amount Needed<input name="amount" type="number" min="0" inputmode="numeric" placeholder="Enter amount (₹)"></label>
+      <label>💬 Message<textarea name="message" rows="4" placeholder="Write your message (optional)..."></textarea></label>
+      <button class="btn btn-gold btn-block" type="submit">➤ Submit Enquiry</button>
+      <p class="form-msg" id="enquiryMsg" role="status"></p>
+    </form>
+    <div class="contact-row">
+      <button class="btn btn-whatsapp" id="btnWhatsApp" type="button">💬 WhatsApp</button>
+      <button class="btn btn-ghost" id="btnCall2" type="button">📞 Call</button>
+    </div>
+    <div class="contact-info">
+      <p>📞 <a href="tel:+919703183283">+91 97031 83283</a> &nbsp;·&nbsp; 💬 <a href="https://wa.me/919703183283" target="_blank" rel="noopener">WhatsApp</a></p>
+      <p>✉️ <a href="mailto:chandrashekarrudra11@gmail.com">chandrashekarrudra11@gmail.com</a></p>
+      <p>🕙 Timings: 10:00 AM – 6:00 PM · Sunday Holiday</p>
+    </div>
+    <p class="fineprint center">🛡️ Your details are safe with us. We respect your privacy.</p>
+  </section>
+
+  <!-- ============ PROFILE ============ -->
+  <section class="page" id="page-profile">
+    <h1 class="page-title">My Profile</h1>
+    <div id="profileGuest" class="profile-head">
+      <div class="avatar">C</div>
+      <h2>Chandu Capital Finance</h2>
+      <p>4+ Years · 100+ Customers</p>
+      <span class="pill">📍 Hayathnagar, Hyderabad–Rangareddy</span>
+      <span class="pill">🕙 10:00 AM – 6:00 PM · Sunday Holiday</span>
+      <div class="hero-cta center">
+        <button class="btn btn-gold" id="btnLoginProfile" type="button">🔒 Login</button>
+        <button class="btn btn-ghost" id="btnRegisterProfile" type="button">📝 Register</button>
+      </div>
+    </div>
+    <div id="profileUser" class="profile-head" hidden>
+      <div class="avatar" id="profileAvatar">C</div>
+      <h2 id="profileName">Customer</h2>
+      <p id="profilePhone"></p>
+      <span class="pill">📍 Hayathnagar, Hyderabad–Rangareddy</span>
+      <span class="pill">🕙 10:00 AM – 6:00 PM · Sunday Holiday</span>
+    </div>
+    <div class="menu-list">
+      <button type="button" id="menuEnquiries">📄 My Enquiries <span>›</span></button>
+      <button type="button" data-nav="services">💰 My Loans <span>›</span></button>
+      <button type="button" id="menuDocs">📁 Documents <span>›</span></button>
+      <button type="button" id="menuSettings">⚙️ Settings <span>›</span></button>
+      <button type="button" id="menuHelp">🎧 Help &amp; Support <span>›</span></button>
+      <button type="button" id="menuLogout" class="danger" hidden>🚪 Logout <span>›</span></button>
+    </div>
+    <div id="myEnquiries" class="enquiry-list"></div>
+  </section>
+
+  <footer class="footer">
+    <div class="brand-coin small">C</div>
+    <p>CHANDU CAPITAL FINANCE</p>
+    <p>📞 <a href="tel:+919703183283">+91 97031 83283</a> · 💬 <a href="https://wa.me/919703183283" target="_blank" rel="noopener">WhatsApp</a> · ✉️ <a href="mailto:chandrashekarrudra11@gmail.com">chandrashekarrudra11@gmail.com</a></p>
+    <p>🕙 Timings: 10:00 AM – 6:00 PM · Sunday Holiday</p>
+    <p>📍 Hayathnagar, Kuntloor, Nagole, LB Nagar, Uppal, Bandlaguda, Tattiannaram &amp; across Hyderabad–Rangareddy</p>
+    <p>© 2026 Chandu Capital Finance. All Rights Reserved.</p>
+    <p>Copyright © Chandu</p>
+    <p class="fineprint">Rates are indicative and change with the market. Loan approval is subject to eligibility and verification; no approval is guaranteed.</p>
+  </footer>
+</main>
+
+<!-- Floating AI Chat + Call -->
+<div class="fab-stack">
+  <button class="fab" id="fabChat" type="button" aria-label="Open AI chat"><span>💬</span><small>AI Chat</small></button>
+  <button class="fab" id="fabCall" type="button" aria-label="Call us"><span>📞</span><small>Call</small></button>
+</div>
+
+<!-- AI Chat panel -->
+<div class="chat-panel" id="chatPanel" hidden role="dialog" aria-label="AI Chat">
+  <div class="chat-head"><strong>💬 Chandu AI Assistant</strong><button id="chatClose" type="button" aria-label="Close chat">✕</button></div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-quick">
+    <button type="button" data-q="gold rate">Gold rate</button>
+    <button type="button" data-q="services">Services</button>
+    <button type="button" data-q="areas">Areas</button>
+    <button type="button" data-q="apply">How to apply</button>
+  </div>
+  <form class="chat-input" id="chatForm">
+    <input id="chatText" placeholder="Ask about loans, rates, areas..." autocomplete="off">
+    <button class="btn btn-gold" type="submit">Send</button>
+  </form>
+</div>
+
+<!-- Auth modal -->
+<div class="modal-backdrop" id="authModal" hidden>
+  <div class="modal" role="dialog" aria-label="Login or register">
+    <button class="modal-close" id="authClose" type="button" aria-label="Close">✕</button>
+    <div class="avatar">C</div>
+    <h2 id="authTitle">Welcome Back</h2>
+    <form id="authForm" novalidate>
+      <label id="authNameWrap" hidden>👤 Full Name<input name="name" autocomplete="name" placeholder="Full Name"></label>
+      <label>📞 Phone Number<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="Enter your phone number"></label>
+      <label>🔒 Password<input name="password" type="password" required minlength="6" autocomplete="current-password" placeholder="Password (min 6 characters)"></label>
+      <button class="btn btn-gold btn-block" type="submit" id="authSubmit">Login</button>
+      <p class="form-msg" id="authMsg" role="status"></p>
+    </form>
+    <p class="auth-switch" id="authSwitch"></p>
+  </div>
+</div>
+
+<nav class="bottomnav" aria-label="Bottom">
+  <button type="button" data-nav="home" class="active"><span>🏠</span>Home</button>
+  <button type="button" data-nav="services"><span>📋</span>Services</button>
+  <button type="button" data-nav="enquiry"><span>✉️</span>Enquiry</button>
+  <button type="button" data-nav="profile"><span>👤</span>Profile</button>
+</nav>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
