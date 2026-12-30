@@ -261,7 +261,12 @@ $("#enquiryForm").addEventListener("submit", async e => {
   }
   msg.className = "form-msg"; msg.textContent = "Submitting...";
   try {
-    await api("/api/enquiry", { method: "POST", body: JSON.stringify(data) });
+    if (CFG.supabaseUrl && CFG.supabaseAnonKey) {
+      const r = await fetch(CFG.supabaseUrl + "/rest/v1/enquiries", { method: "POST", headers: { apikey: CFG.supabaseAnonKey, Authorization: "Bearer " + CFG.supabaseAnonKey, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(data) });
+      if (!r.ok) throw new Error("Supabase " + r.status);
+    } else {
+      await api("/api/enquiry", { method: "POST", body: JSON.stringify(data) });
+    }
     msg.className = "form-msg ok";
     msg.textContent = "✅ Thank you, " + data.name.split(" ")[0] + "! Your enquiry is received. Our team will contact you shortly.";
     e.target.reset();

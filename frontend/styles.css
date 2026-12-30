@@ -383,3 +383,66 @@ input,select,textarea{
   .loan-rate-card,.calc-card,.form-card,.menu-list button,.topbar,.bottomnav,
   .chat-panel,.modal,.fab{background:rgba(11,24,48,.96)}
 }
+
+/* ===== v2: High-contrast lead-generating colour upgrade =====
+   Reel-inspired: one bold accent (gold) for every action, deep navy base,
+   bright white text, green only for WhatsApp. Glass theme kept. */
+:root{
+  --gold:#f5c518; --gold-l:#ffe27a; --gold-d:#b8860b;
+  --text:#ffffff; --muted:#d7e0f0; --border:rgba(245,197,24,.55);
+}
+body{background:
+  radial-gradient(760px 440px at 10% 2%, rgba(245,197,24,.26), transparent 62%),
+  radial-gradient(880px 540px at 90% 12%, rgba(37,99,235,.42), transparent 64%),
+  radial-gradient(680px 480px at 50% 98%, rgba(245,197,24,.18), transparent 62%),
+  linear-gradient(180deg,#061a3d 0%,#030b1f 48%,#020612 100%);
+  background-attachment:fixed}
+.hero{padding:36px 10px 26px;border:1px solid rgba(245,197,24,.45);border-radius:24px;
+  background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.04) 48%,rgba(10,32,74,.45));
+  -webkit-backdrop-filter:blur(20px) saturate(175%);backdrop-filter:blur(20px) saturate(175%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 22px 54px rgba(0,0,0,.45),0 0 34px rgba(245,197,24,.16);
+  margin-top:14px}
+.hero h1{color:#fff;text-shadow:0 3px 30px rgba(245,197,24,.45)}
+.hero h1::first-line{color:var(--gold-l)}
+.tagline{color:#fff;font-size:clamp(17px,3vw,22px)}
+.areas{color:#e6edfa}
+.pill{background:rgba(245,197,24,.18);color:var(--gold-l);border-color:rgba(245,197,24,.7);font-weight:800}
+.btn-gold{background:linear-gradient(180deg,#ffe27a,#f5c518 55%,#d99a06);color:#1a1200;
+  border:2px solid #ffe27a;font-weight:900;letter-spacing:.3px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 12px 32px rgba(245,197,24,.45),0 0 22px rgba(245,197,24,.35)}
+.btn-gold:hover,.btn-gold:active{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-lg{padding:16px 28px;font-size:18px;border-radius:14px}
+.btn-block{padding:18px;font-size:19px;border-radius:14px}
+.btn-ghost{color:#fff;border:1.5px solid rgba(255,255,255,.55);font-weight:800}
+.btn-whatsapp{background:linear-gradient(180deg,#2ee06f,#128c4b);font-weight:900;
+  box-shadow:0 12px 30px rgba(37,211,102,.38)}
+.rate-card strong,.stat-card strong,.ach-card strong,.section-head h2,.section-title,
+.rates-head h2,.page-title,.about-card h2,.calc-result strong{color:var(--gold-l)}
+.rate-card,.stat-card,.ach-card,.f-card,.s-card,.goal-card,.about-card,.form-card,
+.loan-rate-card,.calc-card{border-color:rgba(245,197,24,.5)}
+.f-card p,.s-card p,.about-card p,.page-sub,.rates-note,.fineprint{color:#dde7f6}
+.live-dot{color:#2ee06f;text-shadow:0 0 12px rgba(46,224,111,.7)}
+.cat-icon{border:2px solid var(--gold);box-shadow:0 0 18px rgba(245,197,24,.4),inset 0 1px 0 rgba(255,255,255,.4)}
+.cat{color:#fff;font-weight:800}
+.bottomnav button.active{color:var(--gold);text-shadow:0 0 14px rgba(245,197,24,.65)}
+.fab{border:2px solid var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 24px rgba(245,197,24,.45)}
+.fab small{color:var(--gold-l);font-weight:900}
+input,select,textarea{color:#fff;border:1.5px solid rgba(245,197,24,.5);font-size:16px}
+input::placeholder,textarea::placeholder{color:#aebcd4}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(245,197,24,.75);outline-offset:1px}
+.ticker{border-color:rgba(245,197,24,.55);color:var(--gold-l)}
+.coin{box-shadow:0 0 84px rgba(245,197,24,.65),inset 0 0 0 6px rgba(110,81,10,.55),inset 0 0 40px rgba(110,81,10,.6)}
+@media(max-width:560px){.hero{grid-template-columns:1.25fr .75fr;padding:26px 14px 22px}
+  .hero-cta .btn{flex:1;text-align:center}}
+
+/* v3 navigation + animation */
+.bottom-nav button, .top-nav button, .btn, .cat-icon, .float-btn { transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+.bottom-nav button:active, .btn:active, .float-btn:active { transform: scale(.96); }
+.bottom-nav button.active { transform: translateY(-3px); }
+.card, .service-card, .stat-card { transition: transform .25s ease, box-shadow .25s ease; }
+.card:hover, .service-card:hover { transform: translateY(-4px); }
+.page { animation: pageIn .35s ease both; }
+@keyframes pageIn { from { opacity:0; transform: translateY(10px);} to { opacity:1; transform:none;} }
+.hero { animation: pageIn .5s ease both; }
+.btn-gold { animation: glowPulse 2.2s ease-in-out infinite; }
+@keyframes glowPulse { 0%,100%{box-shadow:0 4px 18px rgba(245,197,24,.35)} 50%{box-shadow:0 6px 28px rgba(245,197,24,.65)} }
