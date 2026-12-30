@@ -446,3 +446,14 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(245,197,24,.75);o
 .hero { animation: pageIn .5s ease both; }
 .btn-gold { animation: glowPulse 2.2s ease-in-out infinite; }
 @keyframes glowPulse { 0%,100%{box-shadow:0 4px 18px rgba(245,197,24,.35)} 50%{box-shadow:0 6px 28px rgba(245,197,24,.65)} }
+
+/* v4 reel colours: Glacier Blue #62A7EA, Navy #0C1B48, Lemon #F2EA1E */
+:root{--glacier:#62A7EA;--navy2:#0C1B48;--lemon:#F2EA1E}
+body{background:linear-gradient(180deg,#0C1B48 0%,#12306e 45%,#62A7EA 130%) !important;color:#fff}
+.hero{background:linear-gradient(135deg,rgba(98,167,234,.55),rgba(12,27,72,.75)) !important;border:1px solid rgba(242,234,30,.6) !important}
+h1,h2,h3{color:#fff}
+.btn-gold,.btn-primary,button[type=submit]{background:linear-gradient(135deg,#F2EA1E,#ffe94a) !important;color:#0C1B48 !important;font-weight:800}
+.card,.service-card,.stat-card{background:rgba(98,167,234,.18) !important;border:1px solid rgba(98,167,234,.55) !important;backdrop-filter:blur(14px)}
+.bottom-nav{background:rgba(12,27,72,.85) !important;border-top:1px solid rgba(242,234,30,.5)}
+.bottom-nav button.active{color:#F2EA1E !important}
+a{color:#F2EA1E}
