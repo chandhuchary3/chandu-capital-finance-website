@@ -3,8 +3,6 @@ const CFG = window.CCF_CONFIG || { phone: "", apiBase: "" };
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
-const timeoutSignal = ms => (typeof AbortSignal !== "undefined" && AbortSignal.timeout)
-  ? AbortSignal.timeout(ms) : undefined;
 
 const SERVICES = [
   { name: "Daily Finance", icon: "📅", desc: "Quick daily amounts for short-term needs with simple repayment.", amt: "From ₹5,000", tag: "Daily" },
@@ -20,20 +18,19 @@ function showPage(page) {
   $$(".page").forEach(p => p.classList.toggle("active", p.id === "page-" + page));
   $$(".bottomnav button").forEach(b => b.classList.toggle("active",
     b.dataset.nav === page || ((page === "gold" || page === "silver") && b.dataset.nav === "services")));
-  $$(".topnav a").forEach(a => a.classList.toggle("active",
-    a.dataset.nav === page || ((page === "gold" || page === "silver") && a.dataset.nav === "services")));
+  $$(".topnav a").forEach(a => a.classList.toggle("active", a.dataset.nav === page));
   window.scrollTo({ top: 0, behavior: "smooth" });
   location.hash = page;
 }
 document.addEventListener("click", e => {
-  const nav = e.target.closest ? e.target.closest("[data-nav]") : null;
+  const nav = e.target.closest("[data-nav]");
   if (nav) {
     e.preventDefault();
     showPage(nav.dataset.nav);
     if (nav.dataset.service) preselectService(nav.dataset.service, false);
     return;
   }
-  const apply = e.target.closest ? e.target.closest("[data-apply]") : null;
+  const apply = e.target.closest("[data-apply]");
   if (apply) preselectService(apply.dataset.apply, true);
 });
 function preselectService(name, go) {
@@ -84,7 +81,7 @@ async function fetchRates() {
   urls.push("https://vittarq.com/api/public/rates");
   for (const url of urls) {
     try {
-      const r = await fetch(url, { signal: timeoutSignal(8000) });
+      const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
       if (!r.ok) continue;
       const d = await r.json();
       const g = d.gold || {}, s = d.silver || {};
@@ -108,7 +105,7 @@ setInterval(fetchRates, 5 * 60 * 1000); // refresh every 5 minutes
 const LTV = 0.75;
 let goldKarat = 22;
 $("#goldPurity").addEventListener("click", e => {
-  const b = e.target.closest ? e.target.closest("[data-karat]") : null; if (!b) return;
+  const b = e.target.closest("[data-karat]"); if (!b) return;
   goldKarat = +b.dataset.karat;
   $$("#goldPurity button").forEach(x => x.classList.toggle("active", x === b));
   calcGold();
@@ -139,7 +136,7 @@ async function api(path, opts = {}) {
     ...opts,
     headers: { "Content-Type": "application/json",
                ...(token ? { Authorization: "Bearer " + token } : {}), ...(opts.headers || {}) },
-    signal: timeoutSignal(8000)
+    signal: AbortSignal.timeout(8000)
   });
   const d = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(d.detail || "Something went wrong. Please try again.");
@@ -376,118 +373,3 @@ $("#chatForm").addEventListener("submit", e => {
 
 paintProfile();
 paintRates();
-
-/* ---------- Unique button animations: magnetic + liquid + particles ----------
-   Delegated so dynamically-rendered service cards get it too. Magnetic pull
-   only on fine pointers (mouse); ripple/particles work on touch as well. */
-(function buttonAnimations() {
-  const SEL = ".btn,.fab,.cat,.bottomnav button,.topnav a,.menu-list button," +
-              ".chat-quick button,.f-card,#goldPurity button";
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const COLORS = ["#F2EA1E", "#62A7EA", "#7fc4ff", "#0C1B48"];
-  if (reduced) return;
-
-  function setLiquid(el, e) {
-    const r = el.getBoundingClientRect();
-    if (!r.width || !r.height) return null;
-    const x = e.clientX - r.left, y = e.clientY - r.top;
-    el.style.setProperty("--mx", (x / r.width * 100) + "%");
-    el.style.setProperty("--my", (y / r.height * 100) + "%");
-    return { r, x, y };
-  }
-
-  if (finePointer) {
-    document.addEventListener("pointermove", e => {
-      const el = e.target.closest ? e.target.closest(SEL) : null;
-      if (!el) return;
-      const pos = setLiquid(el, e);
-      if (!pos) return;
-      // Magnetic pull toward cursor, stronger on small round buttons.
-      const pull = el.classList.contains("fab") || el.classList.contains("cat") ? 0.28 : 0.14;
-      const dx = (pos.x - pos.r.width / 2) * pull;
-      const dy = (pos.y - pos.r.height / 2) * pull;
-      el.style.setProperty("--mag-x", Math.max(-8, Math.min(8, dx)).toFixed(1) + "px");
-      el.style.setProperty("--mag-y", Math.max(-6, Math.min(6, dy)).toFixed(1) + "px");
-    }, { passive: true });
-    document.addEventListener("pointerout", e => {
-      const el = e.target.closest ? e.target.closest(SEL) : null;
-      if (el && !el.contains(e.relatedTarget)) {
-        el.style.setProperty("--mag-x", "0px");
-        el.style.setProperty("--mag-y", "0px");
-      }
-    }, { passive: true });
-  }
-
-  document.addEventListener("pointerdown", e => {
-    const el = e.target.closest ? e.target.closest(SEL) : null;
-    if (!el || el.disabled) return;
-    const pos = setLiquid(el, e);
-    if (!pos) return;
-    // Liquid ripple from the exact press point.
-    const ripple = document.createElement("span");
-    ripple.className = "btn-ripple";
-    const size = Math.max(pos.r.width, pos.r.height) * 2.2;
-    ripple.style.cssText = `left:${pos.x}px;top:${pos.y}px;width:${size}px;height:${size}px`;
-    el.appendChild(ripple);
-    setTimeout(() => ripple.remove(), 650);
-    // Particle burst in lemon / sky-blue / white.
-    for (let i = 0; i < 10; i++) {
-      const p = document.createElement("span");
-      p.className = "btn-particle";
-      const angle = (Math.PI * 2 * i) / 10 + Math.random() * 0.5;
-      const dist = 34 + Math.random() * 42;
-      p.style.cssText = `left:${pos.x}px;top:${pos.y}px;background:${COLORS[i % COLORS.length]};` +
-        `--dx:${(Math.cos(angle) * dist).toFixed(1)}px;--dy:${(Math.sin(angle) * dist - 14).toFixed(1)}px`;
-      el.appendChild(p);
-      setTimeout(() => p.remove(), 700);
-    }
-  }, { passive: true });
-})();
-
-/* ---------- Smooth navbar: sliding active indicator (UI Lab EP03) ----------
-   A pill indicator slides to the active item in topnav + bottomnav,
-   follows hover on mouse devices, and returns to active on leave. */
-(function navIndicator() {
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function setup(navSel, itemSel) {
-    const nav = $(navSel);
-    if (!nav) return;
-    const ind = document.createElement("span");
-    ind.className = "nav-indicator";
-    ind.setAttribute("aria-hidden", "true");
-    nav.prepend(ind);
-    const items = () => $$(itemSel, nav);
-    function moveTo(el) {
-      // Guard class changes: classList.add/remove rewrites the class
-      // attribute even when unchanged, which retriggers the
-      // MutationObserver below and froze the page in an endless loop.
-      if (!el || !el.offsetWidth) {
-        if (ind.classList.contains("on")) ind.classList.remove("on");
-        return;
-      }
-      ind.style.width = el.offsetWidth + "px";
-      ind.style.transform = "translateX(" + el.offsetLeft + "px)";
-      if (!ind.classList.contains("on")) ind.classList.add("on");
-    }
-    if (!items().some(i => i.classList.contains("active")) && items()[0])
-      items()[0].classList.add("active");
-    const toActive = () => moveTo(items().find(i => i.classList.contains("active")));
-    // Initial placement after layout/fonts, without a long first slide.
-    requestAnimationFrame(() => requestAnimationFrame(toActive));
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(toActive);
-    // Follow active-class changes made by showPage(). Ignore mutations
-    // on the indicator itself so it can never retrigger itself.
-    new MutationObserver(mutations => {
-      if (mutations.some(m => m.target !== ind)) toActive();
-    }).observe(nav,
-      { subtree: true, attributes: true, attributeFilter: ["class"] });
-    window.addEventListener("resize", toActive, { passive: true });
-    if (!reduced && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      items().forEach(i => i.addEventListener("pointerenter", () => moveTo(i)));
-      nav.addEventListener("pointerleave", toActive);
-    }
-  }
-  setup(".topnav", "a");
-  setup(".bottomnav", "button");
-})();
