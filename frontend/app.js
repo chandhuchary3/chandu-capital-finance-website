@@ -3,6 +3,8 @@ const CFG = window.CCF_CONFIG || { phone: "", apiBase: "" };
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const timeoutSignal = ms => (typeof AbortSignal !== "undefined" && AbortSignal.timeout)
+  ? AbortSignal.timeout(ms) : undefined;
 
 const SERVICES = [
   { name: "Daily Finance", icon: "📅", desc: "Quick daily amounts for short-term needs with simple repayment.", amt: "From ₹5,000", tag: "Daily" },
@@ -24,14 +26,14 @@ function showPage(page) {
   location.hash = page;
 }
 document.addEventListener("click", e => {
-  const nav = e.target.closest("[data-nav]");
+  const nav = e.target.closest ? e.target.closest("[data-nav]") : null;
   if (nav) {
     e.preventDefault();
     showPage(nav.dataset.nav);
     if (nav.dataset.service) preselectService(nav.dataset.service, false);
     return;
   }
-  const apply = e.target.closest("[data-apply]");
+  const apply = e.target.closest ? e.target.closest("[data-apply]") : null;
   if (apply) preselectService(apply.dataset.apply, true);
 });
 function preselectService(name, go) {
@@ -82,7 +84,7 @@ async function fetchRates() {
   urls.push("https://vittarq.com/api/public/rates");
   for (const url of urls) {
     try {
-      const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
+      const r = await fetch(url, { signal: timeoutSignal(8000) });
       if (!r.ok) continue;
       const d = await r.json();
       const g = d.gold || {}, s = d.silver || {};
@@ -106,7 +108,7 @@ setInterval(fetchRates, 5 * 60 * 1000); // refresh every 5 minutes
 const LTV = 0.75;
 let goldKarat = 22;
 $("#goldPurity").addEventListener("click", e => {
-  const b = e.target.closest("[data-karat]"); if (!b) return;
+  const b = e.target.closest ? e.target.closest("[data-karat]") : null; if (!b) return;
   goldKarat = +b.dataset.karat;
   $$("#goldPurity button").forEach(x => x.classList.toggle("active", x === b));
   calcGold();
@@ -137,7 +139,7 @@ async function api(path, opts = {}) {
     ...opts,
     headers: { "Content-Type": "application/json",
                ...(token ? { Authorization: "Bearer " + token } : {}), ...(opts.headers || {}) },
-    signal: AbortSignal.timeout(8000)
+    signal: timeoutSignal(8000)
   });
   const d = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(d.detail || "Something went wrong. Please try again.");
@@ -383,7 +385,7 @@ paintRates();
               ".chat-quick button,.f-card,#goldPurity button";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const COLORS = ["#F2EA1E", "#62A7EA", "#ffffff", "#9fd0ff"];
+  const COLORS = ["#F2EA1E", "#62A7EA", "#7fc4ff", "#0C1B48"];
   if (reduced) return;
 
   function setLiquid(el, e) {
@@ -397,7 +399,7 @@ paintRates();
 
   if (finePointer) {
     document.addEventListener("pointermove", e => {
-      const el = e.target.closest(SEL);
+      const el = e.target.closest ? e.target.closest(SEL) : null;
       if (!el) return;
       const pos = setLiquid(el, e);
       if (!pos) return;
@@ -409,7 +411,7 @@ paintRates();
       el.style.setProperty("--mag-y", Math.max(-6, Math.min(6, dy)).toFixed(1) + "px");
     }, { passive: true });
     document.addEventListener("pointerout", e => {
-      const el = e.target.closest(SEL);
+      const el = e.target.closest ? e.target.closest(SEL) : null;
       if (el && !el.contains(e.relatedTarget)) {
         el.style.setProperty("--mag-x", "0px");
         el.style.setProperty("--mag-y", "0px");
@@ -418,7 +420,7 @@ paintRates();
   }
 
   document.addEventListener("pointerdown", e => {
-    const el = e.target.closest(SEL);
+    const el = e.target.closest ? e.target.closest(SEL) : null;
     if (!el || el.disabled) return;
     const pos = setLiquid(el, e);
     if (!pos) return;
@@ -457,10 +459,16 @@ paintRates();
     nav.prepend(ind);
     const items = () => $$(itemSel, nav);
     function moveTo(el) {
-      if (!el || !el.offsetWidth) { ind.classList.remove("on"); return; }
+      // Guard class changes: classList.add/remove rewrites the class
+      // attribute even when unchanged, which retriggers the
+      // MutationObserver below and froze the page in an endless loop.
+      if (!el || !el.offsetWidth) {
+        if (ind.classList.contains("on")) ind.classList.remove("on");
+        return;
+      }
       ind.style.width = el.offsetWidth + "px";
       ind.style.transform = "translateX(" + el.offsetLeft + "px)";
-      ind.classList.add("on");
+      if (!ind.classList.contains("on")) ind.classList.add("on");
     }
     if (!items().some(i => i.classList.contains("active")) && items()[0])
       items()[0].classList.add("active");
@@ -468,8 +476,11 @@ paintRates();
     // Initial placement after layout/fonts, without a long first slide.
     requestAnimationFrame(() => requestAnimationFrame(toActive));
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(toActive);
-    // Follow active-class changes made by showPage().
-    new MutationObserver(toActive).observe(nav,
+    // Follow active-class changes made by showPage(). Ignore mutations
+    // on the indicator itself so it can never retrigger itself.
+    new MutationObserver(mutations => {
+      if (mutations.some(m => m.target !== ind)) toActive();
+    }).observe(nav,
       { subtree: true, attributes: true, attributeFilter: ["class"] });
     window.addEventListener("resize", toActive, { passive: true });
     if (!reduced && matchMedia("(hover: hover) and (pointer: fine)").matches) {

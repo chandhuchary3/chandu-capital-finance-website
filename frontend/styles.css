@@ -604,3 +604,67 @@ a{color:#F2EA1E}
   .nav-indicator,.topnav a,.bottomnav button,.topnav a::after{transition:none}
   .bottomnav button.active span,.topnav a.active{animation:none}
 }
+
+/* ===== v7 bugfix colours: Blue / Sky Blue / Lemon only, no white =====
+   Home page had drifted to blue + white surfaces/text. Restore the
+   approved palette everywhere on home: Navy #0C1B48 base, Glacier /
+   sky blue #62A7EA surfaces, Lemon #F2EA1E headings + buttons. */
+body{background:linear-gradient(180deg,#0C1B48 0%,#123a7d 55%,#1d5fae 115%) !important;color:#d6ecff}
+.topbar{background:rgba(12,27,72,.96) !important;border-bottom:1px solid rgba(98,167,234,.55)}
+.brand{color:#F2EA1E}
+.brand-text strong{color:#F2EA1E}
+.brand-text small{color:#62A7EA}
+.brand-coin{color:#F2EA1E;border-color:#62A7EA;
+  background:radial-gradient(circle at 35% 30%,#1d5fae,#0C1B48 72%);
+  box-shadow:0 0 14px rgba(98,167,234,.55)}
+.topnav a{color:#a9d6ff}
+.topnav a:hover,.topnav a.active{color:#F2EA1E}
+.btn-ghost{color:#a9d6ff !important;border:1.5px solid #62A7EA !important;
+  background:rgba(12,27,72,.75) !important}
+.btn-gold{background:linear-gradient(135deg,#F2EA1E,#ffe94a) !important;color:#0C1B48 !important;
+  border-color:#F2EA1E !important}
+#page-home h1,#page-home h2,#page-home h3{color:#F2EA1E}
+#page-home p,#page-home .areas,#page-home .tagline{color:#d6ecff}
+#page-home .hero{background:linear-gradient(135deg,rgba(98,167,234,.5),rgba(12,27,72,.92)) !important;
+  border:1px solid rgba(242,234,30,.65) !important}
+#page-home .hero h1{color:#62A7EA}
+#page-home .hero h1::first-line{color:#F2EA1E}
+#page-home .pill{background:rgba(242,234,30,.16);color:#F2EA1E;border-color:rgba(242,234,30,.75)}
+#page-home .cat{color:#d6ecff}
+#page-home .cat-icon{border-color:#62A7EA;color:#F2EA1E;
+  background:radial-gradient(circle at 35% 30%,#1d5fae,#0C1B48 78%);
+  box-shadow:0 0 16px rgba(98,167,234,.5)}
+#page-home .rate-card,#page-home .stat-card,#page-home .ach-card,
+#page-home .f-card,#page-home .goal-card,#page-home .about-card{
+  background:linear-gradient(160deg,rgba(98,167,234,.32),rgba(12,27,72,.94)) !important;
+  border:1px solid rgba(98,167,234,.65) !important;color:#d6ecff}
+#page-home .rate-card strong,#page-home .stat-card strong,
+#page-home .ach-card strong,#page-home .f-amt{color:#F2EA1E}
+#page-home .rate-card small,#page-home .stat-card span,
+#page-home .ach-card small,#page-home .goal-card small,
+#page-home .f-card p,#page-home .about-card p,
+#page-home .rates-note{color:#a9d6ff}
+#page-home .f-icon{border-color:#62A7EA;background:rgba(98,167,234,.18)}
+#page-home .f-more,#page-home .section-head a{color:#62A7EA}
+#page-home .live-dot{color:#F2EA1E;text-shadow:0 0 12px rgba(242,234,30,.7)}
+#page-home .ticker{background:rgba(12,27,72,.9);border-color:rgba(98,167,234,.6);color:#F2EA1E}
+#page-home .coin{background:radial-gradient(circle at 35% 28%,#ffe94a,#F2EA1E 45%,#62A7EA 105%);
+  box-shadow:0 0 70px rgba(98,167,234,.65),inset 0 0 0 6px rgba(12,27,72,.35)}
+#page-home .coin span{color:#0C1B48;text-shadow:none}
+#page-home .coin small{color:#0C1B48}
+.bottomnav{background:rgba(12,27,72,.97) !important;border-top:1px solid rgba(98,167,234,.6)}
+.bottomnav button{color:#a9d6ff}
+.bottomnav button.active{color:#F2EA1E}
+.fab{background:rgba(12,27,72,.96) !important;border-color:#62A7EA !important;
+  box-shadow:0 12px 30px rgba(12,27,72,.6),0 0 22px rgba(98,167,234,.55)}
+.fab small{color:#F2EA1E}
+.footer{color:#a9d6ff;border-top-color:rgba(98,167,234,.55)}
+.footer p:first-of-type{color:#F2EA1E}
+.footer a{color:#62A7EA}
+/* No white in animation effects either */
+.btn::after,.fab::after,.menu-list button::after,.f-card::after{
+  background:linear-gradient(105deg,transparent,rgba(98,167,234,.55),transparent)}
+.btn-ripple{background:radial-gradient(circle,rgba(242,234,30,.8) 0%,rgba(98,167,234,.5) 45%,rgba(98,167,234,0) 70%)}
+input,select,textarea{color:#d6ecff;border-color:rgba(98,167,234,.65)}
+h1,h2,h3{color:#F2EA1E}
+.cat{color:#d6ecff}
