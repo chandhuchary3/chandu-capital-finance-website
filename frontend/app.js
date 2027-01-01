@@ -18,7 +18,8 @@ function showPage(page) {
   $$(".page").forEach(p => p.classList.toggle("active", p.id === "page-" + page));
   $$(".bottomnav button").forEach(b => b.classList.toggle("active",
     b.dataset.nav === page || ((page === "gold" || page === "silver") && b.dataset.nav === "services")));
-  $$(".topnav a").forEach(a => a.classList.toggle("active", a.dataset.nav === page));
+  $$(".topnav a").forEach(a => a.classList.toggle("active",
+    a.dataset.nav === page || ((page === "gold" || page === "silver") && a.dataset.nav === "services")));
   window.scrollTo({ top: 0, behavior: "smooth" });
   location.hash = page;
 }
@@ -440,4 +441,42 @@ paintRates();
       setTimeout(() => p.remove(), 700);
     }
   }, { passive: true });
+})();
+
+/* ---------- Smooth navbar: sliding active indicator (UI Lab EP03) ----------
+   A pill indicator slides to the active item in topnav + bottomnav,
+   follows hover on mouse devices, and returns to active on leave. */
+(function navIndicator() {
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function setup(navSel, itemSel) {
+    const nav = $(navSel);
+    if (!nav) return;
+    const ind = document.createElement("span");
+    ind.className = "nav-indicator";
+    ind.setAttribute("aria-hidden", "true");
+    nav.prepend(ind);
+    const items = () => $$(itemSel, nav);
+    function moveTo(el) {
+      if (!el || !el.offsetWidth) { ind.classList.remove("on"); return; }
+      ind.style.width = el.offsetWidth + "px";
+      ind.style.transform = "translateX(" + el.offsetLeft + "px)";
+      ind.classList.add("on");
+    }
+    if (!items().some(i => i.classList.contains("active")) && items()[0])
+      items()[0].classList.add("active");
+    const toActive = () => moveTo(items().find(i => i.classList.contains("active")));
+    // Initial placement after layout/fonts, without a long first slide.
+    requestAnimationFrame(() => requestAnimationFrame(toActive));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(toActive);
+    // Follow active-class changes made by showPage().
+    new MutationObserver(toActive).observe(nav,
+      { subtree: true, attributes: true, attributeFilter: ["class"] });
+    window.addEventListener("resize", toActive, { passive: true });
+    if (!reduced && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      items().forEach(i => i.addEventListener("pointerenter", () => moveTo(i)));
+      nav.addEventListener("pointerleave", toActive);
+    }
+  }
+  setup(".topnav", "a");
+  setup(".bottomnav", "button");
 })();
