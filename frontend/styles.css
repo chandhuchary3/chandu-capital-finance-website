@@ -457,3 +457,107 @@ h1,h2,h3{color:#fff}
 .bottom-nav{background:rgba(12,27,72,.85) !important;border-top:1px solid rgba(242,234,30,.5)}
 .bottom-nav button.active{color:#F2EA1E !important}
 a{color:#F2EA1E}
+
+/* ===== v5 unique button animations: magnetic + liquid + particles =====
+   Colours kept: Glacier/sky blue #62A7EA, Navy #0C1B48, Lemon #F2EA1E.
+   JS (app.js) sets --mx/--my (liquid glow origin), --mag-x/--mag-y
+   (magnetic pull) and spawns .btn-ripple / .btn-particle on press. */
+.btn,.fab,.cat,.bottomnav button,.topnav a,.menu-list button,
+.chat-quick button,.f-card,#goldPurity button,.modal-close,#chatClose{
+  --mx:50%;--my:50%;--mag-x:0px;--mag-y:0px;
+  position:relative;isolation:isolate;overflow:hidden;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:transform .28s cubic-bezier(.22,1.4,.36,1),box-shadow .25s ease,
+             background .25s ease,border-color .25s ease,color .2s ease,filter .2s ease;
+  will-change:transform;
+}
+/* Liquid glow that follows the pointer/finger inside the button */
+.btn::before,.fab::before,.cat::before,.bottomnav button::before,
+.topnav a::before,.menu-list button::before,.chat-quick button::before,
+.f-card::before,#goldPurity button::before{
+  content:"";position:absolute;inset:-40%;z-index:-1;border-radius:50%;
+  background:radial-gradient(circle at var(--mx) var(--my),
+    rgba(242,234,30,.55) 0%,rgba(98,167,234,.45) 34%,rgba(98,167,234,0) 68%);
+  opacity:0;transform:scale(.55);
+  transition:opacity .3s ease,transform .45s cubic-bezier(.22,1,.36,1);
+  pointer-events:none;
+}
+/* Liquid shine sweep across the surface */
+.btn::after,.fab::after,.menu-list button::after,.f-card::after{
+  content:"";position:absolute;top:-60%;bottom:-60%;left:-30%;width:45%;z-index:-1;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.5),transparent);
+  transform:translateX(-220%) skewX(-18deg);pointer-events:none;
+}
+@media(hover:hover) and (pointer:fine){
+  .btn:hover,.fab:hover,.cat:hover,.menu-list button:hover,
+  .chat-quick button:hover,#goldPurity button:hover{
+    transform:translate(var(--mag-x),calc(var(--mag-y) - 2px)) scale(1.035);
+  }
+  .btn:hover::before,.fab:hover::before,.cat:hover::before,
+  .bottomnav button:hover::before,.topnav a:hover::before,
+  .menu-list button:hover::before,.chat-quick button:hover::before,
+  .f-card:hover::before,#goldPurity button:hover::before{
+    opacity:1;transform:scale(1);
+  }
+  .btn:hover::after,.fab:hover::after,.menu-list button:hover::after,
+  .f-card:hover::after{transform:translateX(340%) skewX(-18deg);
+    transition:transform .65s ease}
+  .btn-gold:hover,button[type=submit]:hover{
+    box-shadow:0 14px 34px rgba(242,234,30,.45),0 0 26px rgba(98,167,234,.55),
+               inset 0 1px 0 rgba(255,255,255,.8)}
+  .btn-ghost:hover,.chat-quick button:hover{
+    border-color:#F2EA1E;color:#F2EA1E;
+    box-shadow:0 10px 26px rgba(98,167,234,.4)}
+  .fab:hover{box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 30px rgba(242,234,30,.6)}
+  .cat:hover .cat-icon{transform:translateY(-4px) scale(1.1) rotate(-4deg);
+    border-color:#F2EA1E;box-shadow:0 12px 26px rgba(98,167,234,.55),0 0 20px rgba(242,234,30,.5)}
+  .f-card:hover{transform:translate(var(--mag-x),calc(var(--mag-y) - 4px));
+    border-color:rgba(242,234,30,.75) !important;
+    box-shadow:0 18px 40px rgba(0,0,0,.4),0 0 24px rgba(98,167,234,.45)}
+  .topnav a:hover{color:#F2EA1E;transform:translateY(-1px)}
+  .bottomnav button:hover{color:#F2EA1E}
+  .bottomnav button:hover span{transform:translateY(-3px) scale(1.18)}
+}
+.cat-icon,.bottomnav button span{
+  transition:transform .3s cubic-bezier(.22,1.4,.36,1),box-shadow .25s ease,border-color .25s ease}
+.bottomnav button.active{color:#F2EA1E}
+.bottomnav button.active span{transform:translateY(-3px) scale(1.15);
+  filter:drop-shadow(0 0 8px rgba(242,234,30,.8))}
+.topnav a.active{color:#F2EA1E;text-shadow:0 0 14px rgba(242,234,30,.55)}
+/* Press: squash + liquid flash (works on touch too) */
+.btn:active,.fab:active,.cat:active,.menu-list button:active,
+.chat-quick button:active,.f-card:active,#goldPurity button:active,
+.bottomnav button:active{
+  transform:translate(var(--mag-x),var(--mag-y)) scale(.94);
+  transition-duration:.08s;
+}
+.btn:active::before,.fab:active::before,.cat:active::before,
+.bottomnav button:active::before,.menu-list button:active::before,
+.chat-quick button:active::before,.f-card:active::before{
+  opacity:1;transform:scale(1.15);transition-duration:.12s}
+.btn:focus-visible,.fab:focus-visible,.cat:focus-visible,
+.bottomnav button:focus-visible,.topnav a:focus-visible,
+.menu-list button:focus-visible,.chat-quick button:focus-visible,
+.f-card:focus-visible,#goldPurity button:focus-visible{
+  outline:3px solid #F2EA1E;outline-offset:2px}
+/* Ripple + particle burst spawned by JS */
+.btn-ripple{position:absolute;z-index:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.75) 0%,rgba(242,234,30,.45) 45%,rgba(98,167,234,0) 70%);
+  transform:translate(-50%,-50%) scale(0);animation:btnRipple .6s ease-out forwards}
+@keyframes btnRipple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.btn-particle{position:absolute;z-index:1;width:6px;height:6px;border-radius:50%;
+  pointer-events:none;transform:translate(-50%,-50%);
+  animation:btnParticle .65s cubic-bezier(.17,.84,.44,1) forwards}
+@keyframes btnParticle{
+  to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2);
+     opacity:0}}
+/* Gentle floating pulse for the floating Call / AI Chat buttons */
+.fab{animation:fabFloat 3.2s ease-in-out infinite}
+.fab:last-child{animation-delay:1.6s}
+@keyframes fabFloat{0%,100%{margin-bottom:0}50%{margin-bottom:5px}}
+@media(prefers-reduced-motion:reduce){
+  .btn,.fab,.cat,.bottomnav button,.topnav a,.menu-list button,
+  .chat-quick button,.f-card,#goldPurity button{transition:none;animation:none}
+  .btn::before,.btn::after,.fab::before,.fab::after{display:none}
+  .btn-ripple,.btn-particle{display:none}
+}

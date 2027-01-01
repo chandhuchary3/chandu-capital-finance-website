@@ -373,3 +373,71 @@ $("#chatForm").addEventListener("submit", e => {
 
 paintProfile();
 paintRates();
+
+/* ---------- Unique button animations: magnetic + liquid + particles ----------
+   Delegated so dynamically-rendered service cards get it too. Magnetic pull
+   only on fine pointers (mouse); ripple/particles work on touch as well. */
+(function buttonAnimations() {
+  const SEL = ".btn,.fab,.cat,.bottomnav button,.topnav a,.menu-list button," +
+              ".chat-quick button,.f-card,#goldPurity button";
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const COLORS = ["#F2EA1E", "#62A7EA", "#ffffff", "#9fd0ff"];
+  if (reduced) return;
+
+  function setLiquid(el, e) {
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return null;
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    el.style.setProperty("--mx", (x / r.width * 100) + "%");
+    el.style.setProperty("--my", (y / r.height * 100) + "%");
+    return { r, x, y };
+  }
+
+  if (finePointer) {
+    document.addEventListener("pointermove", e => {
+      const el = e.target.closest(SEL);
+      if (!el) return;
+      const pos = setLiquid(el, e);
+      if (!pos) return;
+      // Magnetic pull toward cursor, stronger on small round buttons.
+      const pull = el.classList.contains("fab") || el.classList.contains("cat") ? 0.28 : 0.14;
+      const dx = (pos.x - pos.r.width / 2) * pull;
+      const dy = (pos.y - pos.r.height / 2) * pull;
+      el.style.setProperty("--mag-x", Math.max(-8, Math.min(8, dx)).toFixed(1) + "px");
+      el.style.setProperty("--mag-y", Math.max(-6, Math.min(6, dy)).toFixed(1) + "px");
+    }, { passive: true });
+    document.addEventListener("pointerout", e => {
+      const el = e.target.closest(SEL);
+      if (el && !el.contains(e.relatedTarget)) {
+        el.style.setProperty("--mag-x", "0px");
+        el.style.setProperty("--mag-y", "0px");
+      }
+    }, { passive: true });
+  }
+
+  document.addEventListener("pointerdown", e => {
+    const el = e.target.closest(SEL);
+    if (!el || el.disabled) return;
+    const pos = setLiquid(el, e);
+    if (!pos) return;
+    // Liquid ripple from the exact press point.
+    const ripple = document.createElement("span");
+    ripple.className = "btn-ripple";
+    const size = Math.max(pos.r.width, pos.r.height) * 2.2;
+    ripple.style.cssText = `left:${pos.x}px;top:${pos.y}px;width:${size}px;height:${size}px`;
+    el.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 650);
+    // Particle burst in lemon / sky-blue / white.
+    for (let i = 0; i < 10; i++) {
+      const p = document.createElement("span");
+      p.className = "btn-particle";
+      const angle = (Math.PI * 2 * i) / 10 + Math.random() * 0.5;
+      const dist = 34 + Math.random() * 42;
+      p.style.cssText = `left:${pos.x}px;top:${pos.y}px;background:${COLORS[i % COLORS.length]};` +
+        `--dx:${(Math.cos(angle) * dist).toFixed(1)}px;--dy:${(Math.sin(angle) * dist - 14).toFixed(1)}px`;
+      el.appendChild(p);
+      setTimeout(() => p.remove(), 700);
+    }
+  }, { passive: true });
+})();
